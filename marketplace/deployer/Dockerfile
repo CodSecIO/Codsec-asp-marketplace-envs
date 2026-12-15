@@ -11,7 +11,7 @@
 # base or a release download: no released binary is built with go >= 1.26.12,
 # golang.org/x/net >= 0.64.0 and golang.org/x/crypto >= 0.61.0, which the
 # Marketplace scan requires. Rebuilding
-# the same tag with a current toolchain and the patched module clears both.
+# the same tag with a current toolchain and the patched modules clears all three.
 # Drop these stages once upstream releases meet those minimums.
 ARG GO_IMAGE=golang:1.26.12-bookworm
 ARG XNET_VERSION=v0.65.0
