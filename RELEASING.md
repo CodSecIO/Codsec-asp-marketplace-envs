@@ -65,6 +65,15 @@ Tools: docker (with buildx), helm, crane, mpdev, trivy.
      annotation carries over), for each of `asp`, `asp/frontend`, `asp/backoffice`,
      `asp/redis`:
      `crane tag us-docker.pkg.dev/codsec-public/asp-deployer/<image>:<old> <new>`
+   - Move the track tag on every app image to the release digest as well. Marketplace
+     requires each image to carry both the track and the version tag and uses the latest
+     image tagged with the track:
+     `crane tag us-docker.pkg.dev/codsec-public/asp-deployer/<image>:<new> <track>`
+   - To release exactly what was scanned, rehearse with rc tags
+     (`make deployer annotate TRACK=<track>-rc VERSION=<new>-rc`, app images pushed as
+     `<new>-rc` and `<track>-rc`), then promote the rc digests with `crane tag` instead of
+     rebuilding. A rebuild re-runs `apt-get upgrade` and the source clones and produces an
+     unscanned digest.
    - Scan the pushed deployer before submitting:
      `trivy image --scanners vuln us-docker.pkg.dev/codsec-public/asp-deployer/asp/deployer:<new>`
 4. **Verify** on a throwaway GKE cluster: `make verify` (installs the deployer, runs the
